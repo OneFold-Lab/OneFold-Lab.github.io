@@ -30,7 +30,7 @@
 </section>
 
 <section class="part wide-film">
-<figure><video src="../assets/examples/stroll.mp4" poster="../assets/examples/stroll.webp" width="1280" height="700" autoplay muted loop playsinline controls preload="metadata" aria-label="A stroll through a rainy street at night, with fires, puddles, fog and falling leaves"></video><figcaption>Filmed from the window: rain, puddles, fire, fog and leaves at once. The game drew 15 frames per second at a quarter of the pixels. Subpixelia made 60 of them, at full size, here with AMD's open FSR 3.1 inside.</figcaption></figure>
+<figure><video src="../assets/examples/tour.mp4" poster="../assets/examples/tour.webp" width="1280" height="720" autoplay muted loop playsinline controls preload="metadata" aria-label="A slow glide through a rainy street at night. At four places, a lens compares the game's image with that of Subpixelia"></video><figcaption>Rain, puddles, fire, fog and leaves at once. The game draws a quarter of the pixels, our network works out the rest. Where the camera rests, the lens shows the same spot before and after. Saved frame by frame; the film under Flow was taken live.</figcaption></figure>
 </section>
 
 <nav class="jump" aria-label="Features"><a href="#scale">Scale</a><a href="#flow">Flow</a><a href="#edge">Edge</a><a href="#clean">Clean</a><a href="#shade">Shade</a><a href="#snap">Snap</a><a href="#scenes">Test scenes</a></nav>
@@ -42,18 +42,18 @@
 <legend>Part of one frame, twice as large</legend>
 <input type="radio" name="s" id="s0"><label for="s0">Drawn by the game</label><input type="radio" name="s" id="s1" checked><label for="s1">With Scale</label><input type="radio" name="s" id="s2"><label for="s2">Ideal image</label>
 <div class="stack">
-<figure><img src="../assets/examples/scale-before.webp" width="1280" height="720" alt="The small image enlarged: letters, railings and lamps are blurred and stepped" loading="lazy"><figcaption>960 × 540 pixels, simply enlarged.</figcaption></figure>
-<figure><img src="../assets/examples/scale-after.webp" width="1280" height="720" alt="Letters, railings and lamps are clear, but the rain is faint" loading="lazy"><figcaption>The same pixels, with Scale. Letters and railings are back. The rain is not: thin streaks that are gone in the next frame still get lost.</figcaption></figure>
+<figure><img src="../assets/examples/scale-before.webp" width="1280" height="720" alt="The small image enlarged: railing, window and letters are blurred and stepped" loading="lazy"><figcaption>960 × 540 pixels, simply enlarged.</figcaption></figure>
+<figure><img src="../assets/examples/scale-after.webp" width="1280" height="720" alt="Railing, window and letters are clear, but the rain is faint" loading="lazy"><figcaption>The same pixels, with Scale. The railing and the letters are back. The rain is not: thin streaks that are gone in the next frame still get lost.</figcaption></figure>
 <figure><img src="../assets/examples/scale-ideal.webp" width="1280" height="720" alt="The ideal image with clear rain" loading="lazy"><figcaption>What it should look like, with many samples for each pixel. Far too slow for a game.</figcaption></figure>
 </div>
 </fieldset>
-<p class="state">Runs in Godot. In this scene, it is closer to the ideal image than the open upscaler we compare with, AMD FSR 3.1: 29.8 against 28.5 dB. That is not so in every scene.</p>
+<p class="state">Runs in Godot. In this scene, it is closer to the ideal image than the open upscaler we compare with, AMD FSR 3.1: 31.1 against 29.7 dB. That is not so in every scene.</p>
 </section>
 
 <section class="part feature" id="flow">
 <h2>Flow: more frames than were drawn</h2>
 <p class="what">Puts up to three generated frames between two drawn ones. It finds out by itself how many the display needs, and adds none if the game is fast enough.</p>
-<figure class="film"><video src="../assets/examples/flow.mp4" poster="../assets/examples/flow.webp" width="1280" height="700" autoplay muted loop playsinline controls preload="metadata" aria-label="The same walk twice. The left half stutters, the right half is smooth"></video><figcaption>Left: 15 frames per second, as the game draws them. Right: the same 15, and 45 generated ones.</figcaption></figure>
+<figure class="film"><video src="../assets/examples/flow.mp4" poster="../assets/examples/flow.webp" width="1280" height="720" autoplay muted loop playsinline controls preload="metadata" aria-label="The same glide twice. The left half stutters, the right half is smooth"></video><figcaption>Left: 15 frames per second, as the game draws them. Right: the same 15, and 45 generated ones.</figcaption></figure>
 <p class="state">Runs in Godot at an even pace. The frames are calculated by AMD's open FSR 3.1; when to show them and how many is our part. Measured on a 60 Hz display only. The game reacts a little later, as it has to wait for the next drawn frame.</p>
 </section>
 
@@ -64,8 +64,8 @@
 <legend>Part of one frame, four times as large</legend>
 <input type="radio" name="e" id="e0"><label for="e0">As drawn</label><input type="radio" name="e" id="e1" checked><label for="e1">With Edge</label><input type="radio" name="e" id="e2"><label for="e2">Ideal image</label>
 <div class="stack">
-<figure><img src="../assets/examples/edge-before.webp" width="1280" height="720" alt="A cable breaks into steps, railings are jagged" loading="lazy"><figcaption>One sample for each pixel. The cable breaks into steps.</figcaption></figure>
-<figure><img src="../assets/examples/edge-after.webp" width="1280" height="720" alt="The cable is one smooth line" loading="lazy"><figcaption>The same image with Edge.</figcaption></figure>
+<figure><img src="../assets/examples/edge-before.webp" width="1280" height="720" alt="The bars of a railing are jagged" loading="lazy"><figcaption>One sample for each pixel. The bars break into steps.</figcaption></figure>
+<figure><img src="../assets/examples/edge-after.webp" width="1280" height="720" alt="The bars are smooth" loading="lazy"><figcaption>The same image with Edge.</figcaption></figure>
 <figure><img src="../assets/examples/edge-ideal.webp" width="1280" height="720" alt="The ideal image, nearly the same as with Edge" loading="lazy"><figcaption>Many samples for each pixel.</figcaption></figure>
 </div>
 </fieldset>
@@ -80,7 +80,7 @@
 <input type="radio" name="c" id="c0"><label for="c0">One path</label><input type="radio" name="c" id="c1" checked><label for="c1">With Clean</label><input type="radio" name="c" id="c2"><label for="c2">Ideal image</label>
 <div class="stack">
 <figure><img src="../assets/examples/clean-before.webp" width="1280" height="720" alt="The street is covered with dark grain" loading="lazy"><figcaption>What ray tracing gives in the time there is.</figcaption></figure>
-<figure><img src="../assets/examples/clean-after.webp" width="1280" height="720" alt="The grain is mostly gone, shadows are kept" loading="lazy"><figcaption>The same light, cleaned. Some grain stays where several lamps overlap.</figcaption></figure>
+<figure><img src="../assets/examples/clean-after.webp" width="1280" height="720" alt="The grain is mostly gone, shadows are kept" loading="lazy"><figcaption>The same light, cleaned. Some grain stays where several lamps overlap. All three images are brightened alike.</figcaption></figure>
 <figure><img src="../assets/examples/clean-ideal.webp" width="1280" height="720" alt="The same street without grain" loading="lazy"><figcaption>384 paths for each pixel.</figcaption></figure>
 </div>
 </fieldset>
@@ -116,11 +116,11 @@
 <h2>The scenes we test with</h2>
 <p>Good weather is easy. Rain is thin, fire is see-through, reflections in puddles move differently from the water, and leaves tumble. These are the cases in which upscalers fail, so we made a kit of weather that can be switched on in any scene. Each run is exactly the same, down to the last drop.</p>
 <div class="shots three">
-<figure><img src="../assets/examples/scene-night.webp" width="1440" height="810" alt="Rainy street at night with puddles and burning barrels" loading="lazy"><figcaption>Rain, puddles, fire, fog, leaves</figcaption></figure>
+<figure><img src="../assets/examples/scene-night.webp" width="1440" height="810" alt="Puddles on a rainy street at night, between burning barrels" loading="lazy"><figcaption>Rain, puddles, fire, fog, leaves</figcaption></figure>
 <figure><img src="../assets/examples/scene-snow.webp" width="1440" height="810" alt="The same street under snow" loading="lazy"><figcaption>Snow and fire</figcaption></figure>
 <figure><img src="../assets/examples/scene-leaves.webp" width="1440" height="810" alt="The same street on an autumn afternoon" loading="lazy"><figcaption>Autumn afternoon</figcaption></figure>
 </div>
-<p class="state">The street is the <a href="https://developer.nvidia.com/orca/amazon-lumberyard-bistro">Amazon Lumberyard Bistro</a> by Amazon Lumberyard, brought to Godot by Logan Preshaw and <a href="https://github.com/Jamsers/Bistro-Demo-Tweaked">John James Gutib</a>, who also made the <a href="https://github.com/Jamsers/Godot-Human-For-Scale">figures</a>. All under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changed by us: weather, light, and how the figures move.</p>
+<p class="state">The street is the <a href="https://developer.nvidia.com/orca/amazon-lumberyard-bistro">Amazon Lumberyard Bistro</a> by Amazon Lumberyard, brought to Godot by Logan Preshaw and <a href="https://github.com/Jamsers/Bistro-Demo-Tweaked">John James Gutib</a>, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changed by us: weather and light.</p>
 </section>
 
 <section class="part two">
