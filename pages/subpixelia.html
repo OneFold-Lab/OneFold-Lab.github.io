@@ -1,0 +1,45 @@
+title: Subpixelia, sharper and smoother images for games
+description: Subpixelia is an open library for upscaling and frame generation in games, tied to no maker of graphics cards. In research.
+body: pixel
+---
+<section class="lead">
+<h1><img class="logo glow" src="{root}assets/subpixelia.webp" width="1723" height="913" alt="Subpixelia"></h1>
+<p>A game draws a quarter of the pixels. Subpixelia works out the other three from the frames before. The game runs faster, and the image stays sharp.</p>
+<p class="state">In research: nothing to download yet, and the source code is not public yet. Everything on this page was measured on one graphics card, a Radeon RX 6800 under Linux.</p>
+</section>
+
+<section class="part">
+<h2>Look closely</h2>
+<fieldset class="compare">
+<legend>The same part of one frame, enlarged</legend>
+<input type="radio" name="c" id="in"><label for="in">Drawn by the game</label><input type="radio" name="c" id="our" checked><label for="our">With Subpixelia</label><input type="radio" name="c" id="ref"><label for="ref">Ideal image</label>
+<div class="stack">
+<figure class="s-in"><img src="{root}assets/compare-input.webp" width="1280" height="720" alt="Coarse pixels: the thin sticks break into steps"><figcaption>960 × 540 pixels. Thin sticks fall apart.</figcaption></figure>
+<figure class="s-our"><img src="{root}assets/compare-ours.webp" width="1280" height="720" alt="The same scene with clean edges and whole sticks"><figcaption>1920 × 1080, made from frames like the one before. Our own neural network decides for each pixel what to keep.</figcaption></figure>
+<figure class="s-ref"><img src="{root}assets/compare-reference.webp" width="1280" height="720" alt="The ideal image, nearly the same as the one with Subpixelia"><figcaption>What it should look like: many samples for each pixel, far too slow for a game.</figcaption></figure>
+</div>
+</fieldset>
+<p>The network had never seen this scene, or any like it. It does not invent anything: it only mixes colours that were really drawn.</p>
+</section>
+
+<section class="part">
+<h2>What it does, and how far it is</h2>
+<div class="wide"><table>
+<thead><tr><th scope="col">Part</th><th scope="col">What it does</th><th scope="col">State</th></tr></thead>
+<tbody>
+<tr><th scope="row">Scale</th><td>Turns 960 × 540 into 1920 × 1080 in about 1.1 ms</td><td>Runs in Godot. On average ahead of the open method it is compared with, but not in every scene</td></tr>
+<tr><th scope="row">Flow</th><td>Puts up to three generated frames between two drawn ones, as many as the display needs</td><td>Runs in Godot at an even pace. Measured at 60 Hz only</td></tr>
+<tr><th scope="row">Edge</th><td>Smooths edges without changing the size</td><td>Better than 4x multisampling in our scenes on average, but still too slow</td></tr>
+<tr><th scope="row">Clean</th><td>Takes the noise out of ray-traced light</td><td>Prototype</td></tr>
+<tr><th scope="row">Shade</th><td>Adds light that bounces off walls and floors</td><td>First experiment, no success yet</td></tr>
+<tr><th scope="row">Snap</th><td>Shortens the time between your hand and the image</td><td>Prototype</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="part two">
+<h2>For every graphics card</h2>
+<div>
+<p>Subpixelia uses plain Vulkan, without extensions that belong to one vendor. The aim is the same quality on AMD, Nvidia and Intel, on Linux and Windows. That is the aim, not the state: so far there is one test machine.</p>
+<p>The temporal upscaler and the frame generation can build on AMD FidelityFX Super Resolution 3.1, which is open under the MIT licence. Our own network is meant to go further. Subpixelia itself is under Apache 2.0.</p>
+</div>
+</section>

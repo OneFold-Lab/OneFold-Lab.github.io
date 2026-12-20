@@ -1,0 +1,51 @@
+title: StudioCraft, an audio workstation in Rust
+description: StudioCraft is a free, open audio workstation: record, arrange and mix music. Version 0.11.0 for Linux, with packages for Windows and macOS.
+body: studio
+---
+<section class="lead">
+<img class="icon" src="{root}assets/studiocraft.svg" alt="" width="80" height="80">
+<h1>StudioCraft</h1>
+<p>An audio workstation for recording, arranging and mixing. Free, open, and written in Rust.</p>
+<div class="go"><a class="button" href="https://github.com/xXCrusaderXx/StudioCraft/releases">Download 0.11.0</a><a class="button plain" href="https://github.com/xXCrusaderXx/StudioCraft">Source code</a></div>
+<p class="state">Early development: save often. Linux is the system used every day. Packages for Windows and macOS are built automatically, but nobody tests them by hand.</p>
+<img class="shot big" src="{root}assets/studiocraft-project-window.webp" width="1400" height="860" alt="The project window with six tracks, inspector and mixer">
+</section>
+
+<section class="part">
+<h2>From the first take to the mixdown</h2>
+<div class="wide"><table>
+<thead><tr><th scope="col">Step</th><th scope="col">What you can do</th></tr></thead>
+<tbody>
+<tr><th scope="row">Record</th><td>Audio and MIDI, with cycle takes, punch in and out, count-in, and lanes to put the best take together</td></tr>
+<tr><th scope="row">Edit</th><td>Piano roll, sample editor, quantizing, fades and crossfades</td></tr>
+<tr><th scope="row">Mix</th><td>Channel strips with filters, EQ, inserts before and after the fader, sends and busses; automation, tempo track, delay compensation</td></tr>
+<tr><th scope="row">Plug in</th><td>Instruments and effects as CLAP and LV2. The scan runs in processes of its own, so a plugin that crashes is blocked instead of taking the project along</td></tr>
+<tr><th scope="row">Export</th><td>Mixdown and stems as WAV, FLAC or AIFF</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="part" aria-label="Pictures">
+<div class="shots">
+<figure><img class="shot" src="{root}assets/studiocraft-mixer.webp" width="1400" height="860" alt="The mixer of StudioCraft" loading="lazy"><figcaption>The mixer, in the lower zone or as a window of its own</figcaption></figure>
+<figure><img class="shot" src="{root}assets/studiocraft-key-editor.webp" width="1400" height="860" alt="The piano roll of StudioCraft" loading="lazy"><figcaption>The piano roll</figcaption></figure>
+</div>
+</section>
+
+<section class="part two">
+<h2>Your project stays yours</h2>
+<div>
+<p>A project is a folder with an open JSON format. It saves itself and comes back after a crash. You can read it, keep it in version control, or write a tool for it.</p>
+<p>A server for AI agents (MCP) is built in. If you want, an agent can create tracks, place notes and render a mixdown. You decide which folders it sees.</p>
+</div>
+</section>
+
+<section class="part two">
+<h2>Build it yourself</h2>
+<div>
+<p>You need Rust 1.85 or newer. On Linux also <code>clang</code> and the development files of ALSA and PipeWire.</p>
+<pre><code>git clone https://github.com/xXCrusaderXx/StudioCraft
+cd StudioCraft
+cargo run --release -p studiocraft</code></pre>
+<p>Licensed under MIT or Apache 2.0, as you prefer.</p>
+</div>
+</section>
