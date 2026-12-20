@@ -1,10 +1,10 @@
 title: Subpixelia, sharper and smoother images for games
-description: Subpixelia is an open library for upscaling and frame generation in games, tied to no maker of graphics cards. In research.
+description: Subpixelia is a library for upscaling and frame generation in games, designed to work with any graphics card. In research.
 body: pixel
 ---
 <section class="lead">
 <h1><img class="logo glow" src="{root}assets/subpixelia.webp" width="1723" height="913" alt="Subpixelia"></h1>
-<p>A game draws a quarter of the pixels. Subpixelia works out the other three from the frames before. The game runs faster, and the image stays sharp.</p>
+<p>The game draws only a quarter of the pixels. Subpixelia fills in the rest using earlier frames. The game runs faster, and the image stays sharp.</p>
 <p class="state">In research: nothing to download yet, and the source code is not public yet. Everything on this page was measured on one graphics card, a Radeon RX 6800 under Linux.</p>
 </section>
 
@@ -78,7 +78,7 @@ body: pixel
 <figure><img src="{root}assets/examples/shade-ideal.webp" width="1280" height="720" alt="The ceiling glows blue-green" loading="lazy"><figcaption>The real light, traced.</figcaption></figure>
 </div>
 </fieldset>
-<p class="state">First experiment, and no success yet: an even light everywhere, chosen well, still comes closer to the truth. We show it because we show everything.</p>
+<p class="state">A first experiment that doesn't work yet: simply adding the same light everywhere still gets closer to the real result.</p>
 </section>
 
 <section class="part feature" id="snap">
@@ -93,7 +93,7 @@ body: pixel
 
 <section class="part" id="scenes">
 <h2>The scenes we test with</h2>
-<p>Good weather is easy. Rain is thin, fire is see-through, puddles show things that move another way than the water does, and leaves tumble. These are the cases in which upscalers fail, so we made a kit of weather that can be switched on in any scene. Each run is exactly the same, down to the last drop.</p>
+<p>Good weather is easy. Rain is thin, fire is see-through, reflections in puddles move differently from the water, and leaves tumble. These are the cases in which upscalers fail, so we made a kit of weather that can be switched on in any scene. Each run is exactly the same, down to the last drop.</p>
 <div class="shots three">
 <figure><img src="{root}assets/examples/scene-night.webp" width="1440" height="810" alt="Rainy street at night with puddles and burning barrels" loading="lazy"><figcaption>Rain, puddles, fire, fog, leaves</figcaption></figure>
 <figure><img src="{root}assets/examples/scene-snow.webp" width="1440" height="810" alt="The same street under snow" loading="lazy"><figcaption>Snow and fire</figcaption></figure>
@@ -105,7 +105,7 @@ body: pixel
 <section class="part two">
 <h2>For every graphics card</h2>
 <div>
-<p>Subpixelia uses plain Vulkan, without extensions that belong to one vendor. The aim is the same quality on AMD, Nvidia and Intel, on Linux and Windows. That is the aim, not the state: so far there is one test machine.</p>
+<p>Subpixelia uses plain Vulkan, without extensions that belong to one vendor. The aim is the same quality on AMD, Nvidia and Intel, on Linux and Windows. We're not there yet: so far we have tested on one machine.</p>
 <p>The temporal upscaler and the frame generation can build on AMD FidelityFX Super Resolution 3.1, which is open under the MIT licence. Our own network is meant to go further. Subpixelia itself is under Apache 2.0.</p>
 </div>
 </section>
