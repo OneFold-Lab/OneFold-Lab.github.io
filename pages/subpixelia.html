@@ -8,32 +8,98 @@ body: pixel
 <p class="state">In research: nothing to download yet, and the source code is not public yet. Everything on this page was measured on one graphics card, a Radeon RX 6800 under Linux.</p>
 </section>
 
-<section class="part">
-<h2>Look closely</h2>
-<fieldset class="compare">
-<legend>The same part of one frame, enlarged</legend>
-<input type="radio" name="c" id="in"><label for="in">Drawn by the game</label><input type="radio" name="c" id="our" checked><label for="our">With Subpixelia</label><input type="radio" name="c" id="ref"><label for="ref">Ideal image</label>
-<div class="stack">
-<figure class="s-in"><img src="{root}assets/compare-input.webp" width="1280" height="720" alt="Coarse pixels: the thin sticks break into steps"><figcaption>960 × 540 pixels. Thin sticks fall apart.</figcaption></figure>
-<figure class="s-our"><img src="{root}assets/compare-ours.webp" width="1280" height="720" alt="The same scene with clean edges and whole sticks"><figcaption>1920 × 1080, made from frames like the one before. Our own neural network decides for each pixel what to keep.</figcaption></figure>
-<figure class="s-ref"><img src="{root}assets/compare-reference.webp" width="1280" height="720" alt="The ideal image, nearly the same as the one with Subpixelia"><figcaption>What it should look like: many samples for each pixel, far too slow for a game.</figcaption></figure>
-</div>
-</fieldset>
-<p>The network had never seen this scene, or any like it. It does not invent anything: it only mixes colours that were really drawn.</p>
+<section class="part wide-film">
+<figure><video src="{root}assets/examples/stroll.mp4" poster="{root}assets/examples/stroll.webp" width="1280" height="700" autoplay muted loop playsinline controls preload="metadata" aria-label="A stroll through a rainy street at night, with fires, puddles, fog and falling leaves"></video><figcaption>Filmed from the window: rain, puddles, fire, fog and leaves at once. The game drew 15 frames per second at a quarter of the pixels. Subpixelia made 60 of them, at full size, here with AMD's open FSR 3.1 inside.</figcaption></figure>
 </section>
 
-<section class="part">
-<h2>What it does, and how far it is</h2>
-<div class="wide"><table>
-<thead><tr><th scope="col">Part</th><th scope="col">What it does</th><th scope="col">State</th></tr></thead>
-<tbody>
-<tr><th scope="row">Scale</th><td>Turns 960 × 540 into 1920 × 1080 in about 1.1 ms</td><td>Runs in Godot. On average ahead of the open method it is compared with, but not in every scene</td></tr>
-<tr><th scope="row">Flow</th><td>Puts up to three generated frames between two drawn ones, as many as the display needs</td><td>Runs in Godot at an even pace. Measured at 60 Hz only</td></tr>
-<tr><th scope="row">Edge</th><td>Smooths edges without changing the size</td><td>Better than 4x multisampling in our scenes on average, but still too slow</td></tr>
-<tr><th scope="row">Clean</th><td>Takes the noise out of ray-traced light</td><td>Prototype</td></tr>
-<tr><th scope="row">Shade</th><td>Adds light that bounces off walls and floors</td><td>First experiment, no success yet</td></tr>
-<tr><th scope="row">Snap</th><td>Shortens the time between your hand and the image</td><td>Prototype</td></tr>
-</tbody></table></div>
+<nav class="jump" aria-label="Features"><a href="#scale">Scale</a><a href="#flow">Flow</a><a href="#edge">Edge</a><a href="#clean">Clean</a><a href="#shade">Shade</a><a href="#snap">Snap</a><a href="#scenes">Test scenes</a></nav>
+
+<section class="part feature" id="scale">
+<h2>Scale: more pixels than were drawn</h2>
+<p class="what">Turns 960 × 540 into 1920 × 1080 in about 1.1 ms. Our own neural network decides for each pixel what to keep from the frames before. It does not invent anything: it only mixes colours that were really drawn.</p>
+<fieldset class="compare">
+<legend>Part of one frame, twice as large</legend>
+<input type="radio" name="s" id="s0"><label for="s0">Drawn by the game</label><input type="radio" name="s" id="s1" checked><label for="s1">With Scale</label><input type="radio" name="s" id="s2"><label for="s2">Ideal image</label>
+<div class="stack">
+<figure><img src="{root}assets/examples/scale-before.webp" width="1280" height="720" alt="The small image enlarged: letters, railings and lamps are blurred and stepped" loading="lazy"><figcaption>960 × 540 pixels, simply enlarged.</figcaption></figure>
+<figure><img src="{root}assets/examples/scale-after.webp" width="1280" height="720" alt="Letters, railings and lamps are clear, but the rain is faint" loading="lazy"><figcaption>The same pixels, with Scale. Letters and railings are back. The rain is not: thin streaks that are gone in the next frame still get lost.</figcaption></figure>
+<figure><img src="{root}assets/examples/scale-ideal.webp" width="1280" height="720" alt="The ideal image with clear rain" loading="lazy"><figcaption>What it should look like, with many samples for each pixel. Far too slow for a game.</figcaption></figure>
+</div>
+</fieldset>
+<p class="state">Runs in Godot. In this scene, it is closer to the ideal image than the open upscaler we compare with, AMD FSR 3.1: 29.8 against 28.5 dB. That is not so in every scene.</p>
+</section>
+
+<section class="part feature" id="flow">
+<h2>Flow: more frames than were drawn</h2>
+<p class="what">Puts up to three generated frames between two drawn ones. It finds out by itself how many the display needs, and adds none if the game is fast enough.</p>
+<figure class="film"><video src="{root}assets/examples/flow.mp4" poster="{root}assets/examples/flow.webp" width="1280" height="700" autoplay muted loop playsinline controls preload="metadata" aria-label="The same walk twice. The left half stutters, the right half is smooth"></video><figcaption>Left: 15 frames per second, as the game draws them. Right: the same 15, and 45 generated ones.</figcaption></figure>
+<p class="state">Runs in Godot at an even pace. The frames are calculated by AMD's open FSR 3.1; when to show them and how many is our part. Measured on a 60 Hz display only. The game reacts a little later, as it has to wait for the next drawn frame.</p>
+</section>
+
+<section class="part feature" id="edge">
+<h2>Edge: smooth lines at full size</h2>
+<p class="what">The same idea without enlarging. Cables and railings stop crawling when the camera moves.</p>
+<fieldset class="compare">
+<legend>Part of one frame, four times as large</legend>
+<input type="radio" name="e" id="e0"><label for="e0">As drawn</label><input type="radio" name="e" id="e1" checked><label for="e1">With Edge</label><input type="radio" name="e" id="e2"><label for="e2">Ideal image</label>
+<div class="stack">
+<figure><img src="{root}assets/examples/edge-before.webp" width="1280" height="720" alt="A cable breaks into steps, railings are jagged" loading="lazy"><figcaption>One sample for each pixel. The cable breaks into steps.</figcaption></figure>
+<figure><img src="{root}assets/examples/edge-after.webp" width="1280" height="720" alt="The cable is one smooth line" loading="lazy"><figcaption>The same image with Edge.</figcaption></figure>
+<figure><img src="{root}assets/examples/edge-ideal.webp" width="1280" height="720" alt="The ideal image, nearly the same as with Edge" loading="lazy"><figcaption>Many samples for each pixel.</figcaption></figure>
+</div>
+</fieldset>
+<p class="state">Better than 4x multisampling on average in our scenes, but at about 5 ms far too slow for now. A network of its own is being prepared.</p>
+</section>
+
+<section class="part feature" id="clean">
+<h2>Clean: ray tracing without the grain</h2>
+<p class="what">Ray tracing follows paths of light. A game has time for about one for each pixel, and that looks like sand. Clean collects light over time and from the neighbours.</p>
+<fieldset class="compare">
+<legend>One path of light for each pixel</legend>
+<input type="radio" name="c" id="c0"><label for="c0">One path</label><input type="radio" name="c" id="c1" checked><label for="c1">With Clean</label><input type="radio" name="c" id="c2"><label for="c2">Ideal image</label>
+<div class="stack">
+<figure><img src="{root}assets/examples/clean-before.webp" width="1280" height="720" alt="The street is covered with dark grain" loading="lazy"><figcaption>What ray tracing gives in the time there is.</figcaption></figure>
+<figure><img src="{root}assets/examples/clean-after.webp" width="1280" height="720" alt="The grain is mostly gone, shadows are kept" loading="lazy"><figcaption>The same light, cleaned. Some grain stays where several lamps overlap.</figcaption></figure>
+<figure><img src="{root}assets/examples/clean-ideal.webp" width="1280" height="720" alt="The same street without grain" loading="lazy"><figcaption>384 paths for each pixel.</figcaption></figure>
+</div>
+</fieldset>
+<p class="state">Prototype outside of the library. These images come from a filter without a network. Its speed has not been measured.</p>
+</section>
+
+<section class="part feature" id="shade">
+<h2>Shade: light that bounces</h2>
+<p class="what">A lamp also lights what it does not shine on, because walls and floors throw light back. Shade guesses that light from the image.</p>
+<fieldset class="compare">
+<legend>A room the network had never seen</legend>
+<input type="radio" name="h" id="h0"><label for="h0">Lamps only</label><input type="radio" name="h" id="h1" checked><label for="h1">With Shade</label><input type="radio" name="h" id="h2"><label for="h2">Ideal image</label>
+<div class="stack">
+<figure><img src="{root}assets/examples/shade-before.webp" width="1280" height="720" alt="The ceiling is black where no lamp shines" loading="lazy"><figcaption>Only what the lamps reach directly. The ceiling is nearly black.</figcaption></figure>
+<figure><img src="{root}assets/examples/shade-after.webp" width="1280" height="720" alt="The ceiling is lit, but in a dull grey-green" loading="lazy"><figcaption>The ceiling gets light, but in the wrong colour.</figcaption></figure>
+<figure><img src="{root}assets/examples/shade-ideal.webp" width="1280" height="720" alt="The ceiling glows blue-green" loading="lazy"><figcaption>The real light, traced.</figcaption></figure>
+</div>
+</fieldset>
+<p class="state">First experiment, and no success yet: an even light everywhere, chosen well, still comes closer to the truth. We show it because we show everything.</p>
+</section>
+
+<section class="part feature" id="snap">
+<h2>Snap: less time between hand and image</h2>
+<p class="what">Games read your input, and then often wait for the display. By then the input is old. Snap waits first and reads afterwards.</p>
+<dl class="bars">
+<div><dt>Without</dt><dd style="--v:59"><span>59 ms</span></dd></div>
+<div class="on"><dt>With Snap</dt><dd style="--v:47"><span>47 ms</span></dd></div>
+</dl>
+<p class="state">Prototype as a script. Measured from a pressed key to the change in the window, at 60 Hz. Where the graphics card is too slow, it does not help yet.</p>
+</section>
+
+<section class="part" id="scenes">
+<h2>The scenes we test with</h2>
+<p>Good weather is easy. Rain is thin, fire is see-through, puddles show things that move another way than the water does, and leaves tumble. These are the cases in which upscalers fail, so we made a kit of weather that can be switched on in any scene. Each run is exactly the same, down to the last drop.</p>
+<div class="shots three">
+<figure><img src="{root}assets/examples/scene-night.webp" width="1440" height="810" alt="Rainy street at night with puddles and burning barrels" loading="lazy"><figcaption>Rain, puddles, fire, fog, leaves</figcaption></figure>
+<figure><img src="{root}assets/examples/scene-snow.webp" width="1440" height="810" alt="The same street under snow" loading="lazy"><figcaption>Snow and fire</figcaption></figure>
+<figure><img src="{root}assets/examples/scene-leaves.webp" width="1440" height="810" alt="The same street on an autumn afternoon" loading="lazy"><figcaption>Autumn afternoon</figcaption></figure>
+</div>
+<p class="state">The street is the <a href="https://developer.nvidia.com/orca/amazon-lumberyard-bistro">Amazon Lumberyard Bistro</a> by Amazon Lumberyard, brought to Godot by Logan Preshaw and <a href="https://github.com/Jamsers/Bistro-Demo-Tweaked">John James Gutib</a>, who also made the <a href="https://github.com/Jamsers/Godot-Human-For-Scale">figures</a>. All under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changed by us: weather, light, and how the figures move.</p>
 </section>
 
 <section class="part two">

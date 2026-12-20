@@ -10,5 +10,5 @@ One page for OneFold Labs and one for each project, [StudioCraft](studiocraft/in
 | ---- | ------ |
 | Mark | Redrawn as a vector from the logo of OneFold Labs, December 2026 |
 | Pictures of StudioCraft | From its earlier website |
-| Comparison on the page of Subpixelia | Own recording and own network, December 2026. The scene is made by a script of the project |
+| Examples on the page of Subpixelia | Own recordings, December 2026. The street is the Amazon Lumberyard Bistro, the figures are Godot-Human-For-Scale, both CC BY 4.0; the makers are named on the page. The room is made by a script of the project |
 | Fonts | Red Hat Display, Text and Mono, [SIL Open Font License 1.1](assets/fonts/OFL.txt) |

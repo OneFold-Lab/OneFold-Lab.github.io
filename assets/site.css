@@ -59,8 +59,13 @@ section.part { padding: clamp(3.5rem, 9vw, 7rem) var(--side) 0; } section.part >
 .compare input { position: absolute; opacity: 0; } .compare label { display: inline-block; padding: .6rem 1.05rem; border: 1px solid var(--edge); margin: 0 -1px .9rem 0; cursor: pointer; color: var(--text); } .compare label:hover { color: var(--cream); }
 .compare input:checked + label { background: var(--accent); color: var(--night); border-color: var(--accent); font-weight: 600; } .compare input:focus-visible + label { outline: 2px solid var(--cream); outline-offset: 2px; position: relative; }
 .stack { display: grid; max-width: 80rem; } .stack figure { grid-area: 1 / 1; visibility: hidden; } .stack img { width: 100%; } .stack figcaption { margin-top: .8rem; max-width: 62ch; }
-.compare:has(#in:checked) .s-in, .compare:has(#our:checked) .s-our, .compare:has(#ref:checked) .s-ref { visibility: visible; }
+.compare input:nth-of-type(1):checked ~ .stack figure:nth-child(1), .compare input:nth-of-type(2):checked ~ .stack figure:nth-child(2), .compare input:nth-of-type(3):checked ~ .stack figure:nth-child(3) { visibility: visible; }
 
+.feature h2 { max-width: 22ch; } .feature .what { font-size: 1.12rem; } .feature > .state { margin-top: 1.4rem; padding-left: 1rem; border-left: 2px solid var(--edge); }
+video { display: block; width: 100%; height: auto; background: #000; } figcaption { margin-top: .8rem; max-width: 62ch; } .film { margin: 2.2rem 0 0; max-width: 80rem; } .wide-film { padding-top: clamp(2rem, 5vw, 4rem); }
+.jump { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; padding: 2.2rem var(--side) 0; } .jump a { padding: .3rem 0; } html { scroll-padding-top: 1rem; }
+.bars { margin-top: 2.2rem; max-width: 46rem; } .bars div { display: grid; grid-template-columns: 7rem 1fr; align-items: center; margin-top: .7rem; } .bars dt { color: var(--quiet); } .bars dd { margin: 0; width: calc(var(--v) / 59 * 100%); background: var(--edge); color: var(--cream); padding: .7rem 1rem; clip-path: polygon(0 0, 100% 0, 100% calc(100% - .8rem), calc(100% - .8rem) 100%, 0 100%); font-weight: 600; } .bars .on dt { color: var(--cream); } .bars .on dd { background: var(--accent); color: var(--night); }
+.shots.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 table { width: 100%; border-collapse: collapse; margin-top: 2rem; } .wide { overflow-x: auto; }
 th, td { text-align: left; vertical-align: top; padding: .95rem 1.5rem .95rem 0; border-top: 1px solid var(--edge); } thead th { border: 0; color: var(--quiet); font-weight: 500; padding-block: 0 .7rem; } tbody th { color: var(--cream); font: 600 1.1rem/1.5 var(--display); white-space: nowrap; } td:last-child { padding-right: 0; }
 pre { margin-top: 1.4rem; padding: 1.2rem 1.4rem; background: var(--sheet); border-left: 2px solid var(--accent); overflow-x: auto; font: 400 .95rem/1.7 var(--mono); color: var(--cream); } code { font-family: var(--mono); font-size: .95em; }
@@ -69,7 +74,7 @@ pre { margin-top: 1.4rem; padding: 1.2rem 1.4rem; background: var(--sheet); bord
 footer { margin-top: clamp(4rem, 10vw, 8rem); padding: 2rem var(--side) 3rem; border-top: 1px solid var(--edge); display: flex; flex-wrap: wrap; gap: .6rem 2.4rem; color: var(--quiet); } footer p { margin-right: auto; } footer a { color: var(--text); }
 
 @media (max-width: 52rem) {
-  .hero, .sheet, .sheet + .sheet, .two, .shots { grid-template-columns: minmax(0, 1fr); } .sheet + .sheet > :first-child { order: 0; } .sheet + .sheet { padding-top: calc(var(--cut) + 1.5rem); } .sheet { padding-bottom: calc(var(--cut) + 1.5rem); } .fold { order: -1; width: 11rem; justify-self: start; } .hero { padding-top: 1.5rem; }
+  .hero, .sheet, .sheet + .sheet, .two, .shots, .shots.three { grid-template-columns: minmax(0, 1fr); } .sheet + .sheet > :first-child { order: 0; } .sheet + .sheet { padding-top: calc(var(--cut) + 1.5rem); } .sheet { padding-bottom: calc(var(--cut) + 1.5rem); } .fold { order: -1; width: 11rem; justify-self: start; } .hero { padding-top: 1.5rem; }
   table, tbody, tr, th, td { display: block; } thead { position: absolute; left: -99rem; } tr { border-top: 1px solid var(--edge); padding: 1rem 0; } tbody th, td { border: 0; padding: 0; } td { margin-top: .25rem; } td + td { color: var(--quiet); }
   .compare label { padding: .5rem .45rem; font-size: .85rem; }
 }
