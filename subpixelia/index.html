@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Subpixelia, sharper and smoother images for games</title>
-<meta name="description" content="Subpixelia is a library for upscaling and frame generation in games, designed to work with any graphics card. In research.">
+<meta name="description" content="Subpixelia is a library for upscaling, clean ray tracing and frame generation in games, designed to work with any graphics card. In research.">
 <meta property="og:title" content="Subpixelia, sharper and smoother images for games">
-<meta property="og:description" content="Subpixelia is a library for upscaling and frame generation in games, designed to work with any graphics card. In research.">
+<meta property="og:description" content="Subpixelia is a library for upscaling, clean ray tracing and frame generation in games, designed to work with any graphics card. In research.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://onefold-lab.github.io/subpixelia/">
 <meta property="og:image" content="https://onefold-lab.github.io/assets/og.png">
@@ -25,91 +25,72 @@
 <main id="main">
 <section class="lead">
 <h1><img class="logo glow" src="../assets/subpixelia.webp" width="1723" height="913" alt="Subpixelia"></h1>
-<p>The game draws only a quarter of the pixels. Subpixelia fills in the rest using earlier frames. The game runs faster, and the image stays sharp.</p>
-<p class="state">In research: nothing to download yet, and the source code is not public yet. Everything on this page was measured on one graphics card, a Radeon RX 6800 under Linux.</p>
+<p>The game draws less, Subpixelia works out the rest. It has six parts, and a game can use each one on its own: Scale, Edge, Clean, Shade, Flow and Snap.</p>
+<p class="state">In research: nothing to download yet, and the source code is not public yet. All times on this page were measured on one graphics card, a Radeon RX 6800 under Linux.</p>
 </section>
 
-<section class="part wide-film">
-<figure><video src="../assets/examples/tour.mp4" poster="../assets/examples/tour.webp" width="1280" height="720" autoplay muted loop playsinline controls preload="metadata" aria-label="A slow glide through a rainy street at night. At four places, a lens compares the game's image with that of Subpixelia"></video><figcaption>Rain, puddles, fire, fog and leaves at once. The game draws a quarter of the pixels, our network works out the rest. Where the camera rests, the lens shows the same spot before and after. Saved frame by frame; the film under Flow was taken live.</figcaption></figure>
+<section class="part" id="film">
+<h2>In motion</h2>
+<figure class="film"><video src="../assets/examples/tour.mp4" poster="../assets/examples/tour.webp" width="1280" height="720" autoplay muted loop playsinline controls preload="metadata" aria-label="A slow glide through a rainy street at night. At four places, a lens compares the game's image with that of Subpixelia"></video><figcaption>Rain, puddles, fire, fog and leaves at once, with Scale. Where the camera rests, the lens shows the same spot before and after. Saved frame by frame, not live.</figcaption></figure>
 </section>
 
-<nav class="jump" aria-label="Features"><a href="#scale">Scale</a><a href="#flow">Flow</a><a href="#edge">Edge</a><a href="#clean">Clean</a><a href="#shade">Shade</a><a href="#snap">Snap</a><a href="#scenes">Test scenes</a></nav>
-
-<section class="part feature" id="scale">
-<h2>Scale: more pixels than were drawn</h2>
-<p class="what">Turns 960 × 540 into 1920 × 1080 in about 1.1 ms. Our own neural network decides for each pixel what to keep from the frames before. It does not invent anything: it only mixes colours that were really drawn.</p>
-<fieldset class="compare">
-<legend>Part of one frame, twice as large</legend>
-<input type="radio" name="s" id="s0"><label for="s0">Drawn by the game</label><input type="radio" name="s" id="s1" checked><label for="s1">With Scale</label><input type="radio" name="s" id="s2"><label for="s2">Ideal image</label>
-<div class="stack">
-<figure><img src="../assets/examples/scale-before.webp" width="1280" height="720" alt="The small image enlarged: railing, window and letters are blurred and stepped" loading="lazy"><figcaption>960 × 540 pixels, simply enlarged.</figcaption></figure>
-<figure><img src="../assets/examples/scale-after.webp" width="1280" height="720" alt="Railing, window and letters are clear, but the rain is faint" loading="lazy"><figcaption>The same pixels, with Scale. The railing and the letters are back. The rain is not: thin streaks that are gone in the next frame still get lost.</figcaption></figure>
-<figure><img src="../assets/examples/scale-ideal.webp" width="1280" height="720" alt="The ideal image with clear rain" loading="lazy"><figcaption>What it should look like, with many samples for each pixel. Far too slow for a game.</figcaption></figure>
+<section class="part" id="try">
+<h2>Switch it on and off</h2>
+<p>One frame of a street, 1920 × 1080. The game drew a quarter of the pixels and followed one path of light for each. Switch every part by itself and watch what changes.</p>
+<div class="try">
+<input type="checkbox" id="on-scale" checked autocomplete="off"><input type="checkbox" id="on-edge" checked autocomplete="off"><input type="checkbox" id="on-clean" checked autocomplete="off"><input type="checkbox" id="on-shade" checked autocomplete="off"><input type="checkbox" id="on-near" autocomplete="off">
+<div class="switches">
+<label for="on-scale"><b>Scale</b><span>Four pixels from one. Look at the bricks and the signs.</span></label>
+<label for="on-edge"><b>Edge</b><span>Smooth lines without enlarging. <i class="alone">Look at the railing.</i><i class="within">Already part of Scale: switch Scale off to see it alone.</i></span></label>
+<label for="on-clean"><b>Clean</b><span>Takes the grain out of ray-traced light. Look at the shaded side.</span></label>
+<label for="on-shade"><b>Shade</b><span>Small shadows the game misses. Look under the flower box.</span></label>
 </div>
-</fieldset>
-<p class="state">Runs in Godot. In this scene, it is closer to the ideal image than the open upscaler we compare with, AMD FSR 3.1: 31.1 against 29.7 dB. That is not so in every scene.</p>
-</section>
-
-<section class="part feature" id="flow">
-<h2>Flow: more frames than were drawn</h2>
-<p class="what">Puts up to three generated frames between two drawn ones. It finds out by itself how many the display needs, and adds none if the game is fast enough.</p>
-<figure class="film"><video src="../assets/examples/flow.mp4" poster="../assets/examples/flow.webp" width="1280" height="720" autoplay muted loop playsinline controls preload="metadata" aria-label="The same glide twice. The left half stutters, the right half is smooth"></video><figcaption>Left: 15 frames per second, as the game draws them. Right: the same 15, and 45 generated ones.</figcaption></figure>
-<p class="state">Runs in Godot at an even pace. The frames are calculated by AMD's open FSR 3.1; when to show them and how many is our part. Measured on a 60 Hz display only. The game reacts a little later, as it has to wait for the next drawn frame.</p>
-</section>
-
-<section class="part feature" id="edge">
-<h2>Edge: smooth lines at full size</h2>
-<p class="what">The same idea without enlarging. Cables and railings stop crawling when the camera moves.</p>
-<fieldset class="compare">
-<legend>Part of one frame, four times as large</legend>
-<input type="radio" name="e" id="e0"><label for="e0">As drawn</label><input type="radio" name="e" id="e1" checked><label for="e1">With Edge</label><input type="radio" name="e" id="e2"><label for="e2">Ideal image</label>
-<div class="stack">
-<figure><img src="../assets/examples/edge-before.webp" width="1280" height="720" alt="The bars of a railing are jagged" loading="lazy"><figcaption>One sample for each pixel. The bars break into steps.</figcaption></figure>
-<figure><img src="../assets/examples/edge-after.webp" width="1280" height="720" alt="The bars are smooth" loading="lazy"><figcaption>The same image with Edge.</figcaption></figure>
-<figure><img src="../assets/examples/edge-ideal.webp" width="1280" height="720" alt="The ideal image, nearly the same as with Edge" loading="lazy"><figcaption>Many samples for each pixel.</figcaption></figure>
+<div class="view">
+<img class="off grain" src="../assets/switches/off-grain.webp" width="960" height="540" alt="A street café in the sun: stepped edges, dark grain in the shade, without small shadows">
+<img class="off grain shade" src="../assets/switches/off-grain-shade.webp" width="960" height="540" alt="A street café in the sun: stepped edges, dark grain in the shade, with small shadows">
+<img class="off clean" src="../assets/switches/off-clean.webp" width="960" height="540" alt="A street café in the sun: stepped edges, no grain, without small shadows">
+<img class="off clean shade" src="../assets/switches/off-clean-shade.webp" width="960" height="540" alt="A street café in the sun: stepped edges, no grain, with small shadows">
+<img class="edge grain" src="../assets/switches/edge-grain.webp" width="960" height="540" alt="A street café in the sun: smooth edges, but soft, dark grain in the shade, without small shadows">
+<img class="edge grain shade" src="../assets/switches/edge-grain-shade.webp" width="960" height="540" alt="A street café in the sun: smooth edges, but soft, dark grain in the shade, with small shadows">
+<img class="edge clean" src="../assets/switches/edge-clean.webp" width="960" height="540" alt="A street café in the sun: smooth edges, but soft, no grain, without small shadows">
+<img class="edge clean shade" src="../assets/switches/edge-clean-shade.webp" width="960" height="540" alt="A street café in the sun: smooth edges, but soft, no grain, with small shadows">
+<img class="scale grain" src="../assets/switches/scale-grain.webp" width="1920" height="1080" alt="A street café in the sun: sharp, dark grain in the shade, without small shadows">
+<img class="scale grain shade" src="../assets/switches/scale-grain-shade.webp" width="1920" height="1080" alt="A street café in the sun: sharp, dark grain in the shade, with small shadows">
+<img class="scale clean" src="../assets/switches/scale-clean.webp" width="1920" height="1080" alt="A street café in the sun: sharp, no grain, without small shadows">
+<img class="scale clean shade" src="../assets/switches/scale-clean-shade.webp" width="1920" height="1080" alt="A street café in the sun: sharp, no grain, with small shadows">
 </div>
-</fieldset>
-<p class="state">Better than 4x multisampling on average in our scenes, but at about 5 ms far too slow for now. A network of its own is being prepared.</p>
-</section>
-
-<section class="part feature" id="clean">
-<h2>Clean: ray tracing without the grain</h2>
-<p class="what">Ray tracing follows paths of light. A game has time for about one for each pixel, and that looks like sand. Clean collects light over time and from the neighbours.</p>
-<fieldset class="compare">
-<legend>One path of light for each pixel</legend>
-<input type="radio" name="c" id="c0"><label for="c0">One path</label><input type="radio" name="c" id="c1" checked><label for="c1">With Clean</label><input type="radio" name="c" id="c2"><label for="c2">Ideal image</label>
-<div class="stack">
-<figure><img src="../assets/examples/clean-before.webp" width="1280" height="720" alt="The street is covered with dark grain" loading="lazy"><figcaption>What ray tracing gives in the time there is.</figcaption></figure>
-<figure><img src="../assets/examples/clean-after.webp" width="1280" height="720" alt="The grain is mostly gone, shadows are kept" loading="lazy"><figcaption>The same light, cleaned. Some grain stays where several lamps overlap. All three images are brightened alike.</figcaption></figure>
-<figure><img src="../assets/examples/clean-ideal.webp" width="1280" height="720" alt="The same street without grain" loading="lazy"><figcaption>384 paths for each pixel.</figcaption></figure>
+<div class="closer"><label for="on-near"><b>Look closer</b></label></div>
 </div>
-</fieldset>
-<p class="state">Prototype outside of the library. These images come from a filter without a network. Its speed has not been measured.</p>
+<p class="state">All twelve combinations were really calculated with our library, none is retouched. The light is traced, the shadow of the sun is the one Godot draws. Each image uses the 35 frames before it, from a moving camera. Calculated frame by frame on a processor, not live in a game.</p>
 </section>
 
-<section class="part feature" id="shade">
-<h2>Shade: light that bounces</h2>
-<p class="what">A lamp also lights what it does not shine on, because walls and floors throw light back. Shade guesses that light from the image.</p>
-<fieldset class="compare">
-<legend>A room the network had never seen</legend>
-<input type="radio" name="h" id="h0"><label for="h0">Lamps only</label><input type="radio" name="h" id="h1" checked><label for="h1">With Shade</label><input type="radio" name="h" id="h2"><label for="h2">Ideal image</label>
-<div class="stack">
-<figure><img src="../assets/examples/shade-before.webp" width="1280" height="720" alt="The ceiling is black where no lamp shines" loading="lazy"><figcaption>Only what the lamps reach directly. The ceiling is nearly black.</figcaption></figure>
-<figure><img src="../assets/examples/shade-after.webp" width="1280" height="720" alt="The ceiling is lit, but in a dull grey-green" loading="lazy"><figcaption>The ceiling gets light, but in the wrong colour.</figcaption></figure>
-<figure><img src="../assets/examples/shade-ideal.webp" width="1280" height="720" alt="The ceiling glows blue-green" loading="lazy"><figcaption>The real light, traced.</figcaption></figure>
+<section class="part" id="motion">
+<h2>Two parts no still image can show</h2>
+<p>Flow changes how motion looks, and Snap how quickly the game answers. The numbers are measured with a game that is too demanding for the graphics card.</p>
+<div class="try">
+<input type="checkbox" id="on-flow" checked autocomplete="off"><input type="checkbox" id="on-snap" checked autocomplete="off">
+<div class="switches">
+<label for="on-flow"><b>Flow</b><span>More frames than the game draws.</span></label>
+<label for="on-snap"><b>Snap</b><span>Less time between hand and image.</span></label>
 </div>
-</fieldset>
-<p class="state">A first experiment that doesn't work yet: simply adding the same light everywhere still gets closer to the real result.</p>
+<div class="strip" role="img" aria-label="The street glides past, evenly with Flow and in small jerks without"><img src="../assets/switches/scale-clean-shade.webp" width="1920" height="1080" alt=""></div>
+<p class="frames"><span class="no-flow">30 frames per second, all drawn by the game</span><span class="flow">60 frames per second: 30 drawn, 30 generated</span></p>
+<div class="delay"><span class="v72">72 ms from key to image</span><span class="v57">57 ms from key to image</span><span class="v60">60 ms from key to image</span></div>
+</div>
+<p class="state">The gliding strip is only a demonstration: your browser moves a picture 30 or 60 times a second. The film <a href="#flow-film">further down</a> shows the real thing. Delay: Godot at 60 Hz on a virtual display, about 38 key presses for each value. Without Snap, it was 72 ms both with and without Flow.</p>
 </section>
 
-<section class="part feature" id="snap">
-<h2>Snap: less time between hand and image</h2>
-<p class="what">Games read your input, and then often wait for the display. By then the input is old. Snap waits first and reads afterwards.</p>
-<dl class="bars">
-<div><dt>Without</dt><dd style="--v:59"><span>59 ms</span></dd></div>
-<div class="on"><dt>With Snap</dt><dd style="--v:47"><span>47 ms</span></dd></div>
-</dl>
-<p class="state">Prototype as a script. Measured from a pressed key to the change in the window, at 60 Hz. Where the graphics card is too slow, it does not help yet.</p>
+<section class="part" id="parts">
+<h2>What each part does</h2>
+<div class="parts">
+<article id="scale"><h3>Scale</h3><p>Turns 960 × 540 into 1920 × 1080 in about 1.2 ms. Our own neural network decides for each pixel what to keep from the frames before. It does not invent anything: it only mixes colours that were really drawn.</p><p class="state">Runs in Godot. In 19 test recordings, it is 1.6 dB closer to the ideal image on average than AMD's open FSR 3.1. Moving water and thin rain are still hard.</p></article>
+<article id="edge"><h3>Edge</h3><p>The network of Scale, without enlarging. Cables and railings stop crawling when the camera moves.</p><p class="state">Runs in Godot. Closer to the ideal image than 4x multisampling on average, but at about 5 ms too slow for most games. It needs a smaller network of its own.</p></article>
+<article id="clean"><h3>Clean</h3><p>Ray tracing follows paths of light. A game has time for about one for each pixel, and that looks like sand. Clean collects light over time and from the neighbours.</p><p class="state">In the library, but not in a game yet. 2.5 ms at 1920 × 1080. A filter without a network. Lamps at night still leave some grain.</p></article>
+<article id="shade"><h3>Shade</h3><p>Shadow maps are too coarse for the small shadows where things touch: under a sill, between leaves. Shade finds them in the depth of the image.</p><p class="state">Runs in Godot, for the sun only. 0.2 ms at 1920 × 1080. In four test images, the shadows were 8 to 20 % closer to traced ones. A few new shadows are wrong.</p></article>
+<article id="flow"><h3>Flow</h3><p>Puts up to three generated frames between two drawn ones. It finds out by itself how many the display needs, and adds none if the game is fast enough.</p><p class="state">Runs in Godot. Based on AMD's open FSR 3.1. How the frames are blended, the search for motion in mirrors and the pacing are ours. Tested at 60 Hz only.</p></article>
+<article id="snap"><h3>Snap</h3><p>Games read your input, and then often wait for the graphics card or the display. By then the input is old. Snap waits first and reads afterwards.</p><p class="state">Runs in Godot. Saves 3 to 15 ms at 60 Hz with vertical synchronization, depending on what the game waits for, and nothing measurable without it.</p></article>
+</div>
+<figure class="film" id="flow-film"><video src="../assets/examples/flow.mp4" poster="../assets/examples/flow.webp" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="The same glide twice. The left half stutters, the right half is smooth"></video><figcaption>Flow, taken live. Left: 15 frames per second, as the game draws them. Right: the same 15, and 45 generated ones.</figcaption></figure>
 </section>
 
 <section class="part" id="scenes">
@@ -120,7 +101,7 @@
 <figure><img src="../assets/examples/scene-snow.webp" width="1440" height="810" alt="The same street under snow" loading="lazy"><figcaption>Snow and fire</figcaption></figure>
 <figure><img src="../assets/examples/scene-leaves.webp" width="1440" height="810" alt="The same street on an autumn afternoon" loading="lazy"><figcaption>Autumn afternoon</figcaption></figure>
 </div>
-<figure class="film"><video src="../assets/examples/bar.mp4" poster="../assets/examples/bar.webp" width="1280" height="720" autoplay muted loop playsinline controls preload="none" aria-label="A slow glide through a bar in the evening. A lens compares bottles, a chandelier, its mirror image and drops on the window before and after"></video><figcaption>A bar full of glass, made entirely by a script of ours. Coloured bottles gain the most. Mirrors are still hard: what you see in them moves differently from the mirror itself, so our network gains only a little there.</figcaption></figure>
+<figure class="film"><video src="../assets/examples/bar.mp4" poster="../assets/examples/bar.webp" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="A slow glide through a bar in the evening. A lens compares bottles, a chandelier, its mirror image and drops on the window before and after"></video><figcaption>A bar full of glass, made entirely by a script of ours. Coloured bottles gain the most. Mirrors are still hard: what you see in them moves differently from the mirror itself, so our network gains only a little there.</figcaption></figure>
 <p class="state">The street is the <a href="https://developer.nvidia.com/orca/amazon-lumberyard-bistro">Amazon Lumberyard Bistro</a> by Amazon Lumberyard, brought to Godot by Logan Preshaw and <a href="https://github.com/Jamsers/Bistro-Demo-Tweaked">John James Gutib</a>, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changed by us: weather and light.</p>
 </section>
 
@@ -128,7 +109,7 @@
 <h2>For every graphics card</h2>
 <div>
 <p>Subpixelia uses plain Vulkan, without extensions that belong to one vendor. The aim is the same quality on AMD, Nvidia and Intel, on Linux and Windows. We're not there yet: so far we have tested on one machine.</p>
-<p>The temporal upscaler and the frame generation can build on AMD FidelityFX Super Resolution 3.1, which is open under the MIT licence. Our own network is meant to go further. Subpixelia itself is under Apache 2.0.</p>
+<p>Flow builds on AMD FidelityFX Super Resolution 3.1, which is open under the MIT licence. Scale can use it too, instead of our own network. Subpixelia itself is under Apache 2.0.</p>
 </div>
 </section>
 </main>
