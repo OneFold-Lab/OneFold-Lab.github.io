@@ -26,7 +26,7 @@
 <section class="lead">
 <h1><img class="logo glow" src="../assets/subpixelia.webp" width="1723" height="913" alt="Subpixelia"></h1>
 <p>The game draws less, Subpixelia works out the rest. It has six parts, and a game can use each one on its own: Scale, Edge, Clean, Shade, Flow and Snap.</p>
-<p class="state">In research: nothing to download yet, and the source code is not public yet. All times on this page were measured on one graphics card, a Radeon RX 6800 under Linux.</p>
+<p class="state">In research: nothing to download yet, and the source code is not public yet.</p>
 </section>
 
 <section class="part" id="film">
@@ -105,10 +105,24 @@
 <p class="state">The street is the <a href="https://developer.nvidia.com/orca/amazon-lumberyard-bistro">Amazon Lumberyard Bistro</a> by Amazon Lumberyard, brought to Godot by Logan Preshaw and <a href="https://github.com/Jamsers/Bistro-Demo-Tweaked">John James Gutib</a>, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changed by us: weather and light.</p>
 </section>
 
+<section class="part" id="tested">
+<h2>Tested graphics cards</h2>
+<p>A card is only listed as tested once Subpixelia has really run on it. The list grows with every new one.</p>
+<table>
+<thead><tr><th scope="col">Graphics card</th><th scope="col">System</th><th scope="col">Status</th></tr></thead>
+<tbody>
+<tr><th scope="row">AMD Radeon RX 6800</th><td>Linux, driver RADV</td><td>Tested with all six parts. All times on this page come from this card.</td></tr>
+<tr><th scope="row">Other AMD cards</th><td>Linux, Windows</td><td>Not tested yet</td></tr>
+<tr><th scope="row">Nvidia</th><td>Linux, Windows</td><td>Not tested yet</td></tr>
+<tr><th scope="row">Intel</th><td>Linux, Windows</td><td>Not tested yet</td></tr>
+</tbody>
+</table>
+</section>
+
 <section class="part two">
 <h2>For every graphics card</h2>
 <div>
-<p>Subpixelia uses plain Vulkan, without extensions that belong to one vendor. The aim is the same quality on AMD, Nvidia and Intel, on Linux and Windows. We're not there yet: so far we have tested on one machine.</p>
+<p>Subpixelia uses plain Vulkan, without extensions that belong to one vendor. The aim is the same quality on AMD, Nvidia and Intel, on Linux and Windows. How far we are is in <a href="#tested">the list of tested cards</a>.</p>
 <p>Flow builds on AMD FidelityFX Super Resolution 3.1, which is open under the MIT licence. Scale can use it too, instead of our own network. Subpixelia itself is under Apache 2.0.</p>
 </div>
 </section>
